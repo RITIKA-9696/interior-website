@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Willow Residence — Claret & Sky Interior Studio</title>
+<meta name="description" content="A full interior renovation of a Pune living room — project details, gallery and specs by Claret & Sky.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --sky:#67B2D8; --sky-soft:#DCEEF7;
+  --crimson:#BF124D; --wine:#76153C; --deep:#5A0E24;
+  --cream:#FBF5EF; --ink:#2A0F19; --paper:#FFFDFB;
+  --font-display:'Fraunces', serif; --font-body:'Manrope', sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1); --container:1240px;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ font-family:var(--font-body); color:var(--ink); background:var(--paper); overflow-x:hidden; line-height:1.65; }
+img{ max-width:100%; display:block; }
+a{ text-decoration:none; color:inherit; }
+ul{ list-style:none; }
+.wrap{ max-width:var(--container); margin:0 auto; padding:0 32px; }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; line-height:1.15; color:var(--deep); }
+section{ position:relative; }
+::selection{ background:var(--crimson); color:#fff; }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--cream); }
+::-webkit-scrollbar-thumb{ background:var(--wine); border-radius:10px; }
+
+/* ===== BUTTON ===== */
+.btn-corner{
+  position:relative; display:inline-flex; align-items:center; gap:10px;
+  padding:17px 38px; background:#fff; color:var(--wine); font-weight:700;
+  font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
+  border:1px solid rgba(90,14,36,.18); cursor:pointer; overflow:hidden; isolation:isolate; z-index:1;
+}
+.btn-corner span,.btn-corner i{ position:relative; z-index:2; transition:color .45s var(--ease); }
+.btn-corner::before,.btn-corner::after{
+  content:''; position:absolute; width:13px; height:13px; background:var(--crimson);
+  z-index:1; transition:transform .55s var(--ease);
+}
+.btn-corner::before{ top:-1px; left:-1px; transform-origin:top left; }
+.btn-corner::after{ bottom:-1px; right:-1px; transform-origin:bottom right; }
+.btn-corner:hover::before,.btn-corner:hover::after{ transform:scale(60); }
+.btn-corner:hover span,.btn-corner:hover i{ color:#fff; }
+.btn-corner.on-dark{ background:transparent; border-color:rgba(255,255,255,.5); color:#fff; }
+.btn-corner.on-dark::before,.btn-corner.on-dark::after{ background:#fff; }
+.btn-corner.on-dark:hover span,.btn-corner.on-dark:hover i{ color:var(--deep); }
+
+/* ===== HEADER ===== */
+header{ position:fixed; inset:0 0 auto 0; z-index:1000; padding:26px 0; transition:all .4s var(--ease); background:transparent; }
+header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+.logo{ font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:#fff; transition:color .4s; }
+.logo em{ font-style:normal; color:var(--sky); }
+nav.main-nav ul{ display:flex; gap:38px; }
+nav.main-nav a{ color:rgba(255,255,255,.9); font-size:.92rem; font-weight:600; position:relative; padding-bottom:4px; transition:color .3s; }
+nav.main-nav a.active,nav.main-nav a:hover{ color:var(--sky); }
+nav.main-nav a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--sky); transition:width .35s var(--ease); }
+nav.main-nav a:hover::after,nav.main-nav a.active::after{ width:100%; }
+.header-right{ display:flex; align-items:center; gap:22px; }
+.icon-btn{ color:#fff; font-size:1.05rem; cursor:pointer; transition:.3s; }
+.icon-btn:hover{ color:var(--sky); transform:translateY(-2px); }
+.burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.burger span{ width:26px; height:2px; background:#fff; transition:.3s; }
+.header-right .btn-corner{ border-color:rgba(255,255,255,.5); color:#fff; background:transparent; }
+.header-right .btn-corner::before,.header-right .btn-corner::after{ background:#fff; }
+.header-right .btn-corner:hover span,.header-right .btn-corner:hover i{ color:var(--deep); }
+header.scrolled{ background:var(--paper); box-shadow:0 6px 30px rgba(90,14,36,.08); }
+header.scrolled .logo{ color:var(--deep); }
+header.scrolled nav.main-nav a{ color:var(--ink); }
+header.scrolled nav.main-nav a.active,header.scrolled nav.main-nav a:hover{ color:var(--wine); }
+header.scrolled .icon-btn{ color:var(--wine); }
+header.scrolled .burger span{ background:var(--deep); }
+header.scrolled .header-right .btn-corner{ border-color:rgba(90,14,36,.25); color:var(--deep); }
+header.scrolled .header-right .btn-corner::before,header.scrolled .header-right .btn-corner::after{ background:var(--wine); }
+header.scrolled .header-right .btn-corner:hover span,header.scrolled .header-right .btn-corner:hover i{ color:#fff; }
+.mobile-nav{ position:fixed; inset:0; background:var(--deep); z-index:1500; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; transform:translateY(-100%); transition:transform .5s var(--ease); }
+.mobile-nav.open{ transform:translateY(0); }
+.mobile-nav a{ color:#fff; font-family:var(--font-display); font-size:1.6rem; }
+.mobile-close{ position:absolute; top:30px; right:32px; color:#fff; font-size:1.6rem; cursor:pointer; }
+
+/* ===== PAGE BANNER ===== */
+.page-banner{
+  position:relative; height:56vh; min-height:420px; display:flex; align-items:flex-end;
+  background:linear-gradient(0deg, rgba(90,14,36,.92), rgba(90,14,36,.35)),
+             url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80') center/cover;
+  overflow:hidden; padding-bottom:50px;
+}
+.page-banner-content{ position:relative; z-index:2; color:#fff; width:100%; }
+.breadcrumb{ display:flex; gap:10px; align-items:center; font-size:.9rem; color:rgba(255,255,255,.75); margin-bottom:14px; }
+.breadcrumb a{ color:var(--sky); font-weight:600; }
+.page-banner h1{ color:#fff; font-size:clamp(2.2rem,4.6vw,3.4rem); }
+.page-banner-eyebrow{ display:inline-flex; align-items:center; gap:12px; font-size:.8rem; letter-spacing:.28em; text-transform:uppercase; color:var(--sky); font-weight:700; margin-bottom:14px; }
+.page-banner-eyebrow::before{ content:''; width:34px; height:2px; background:var(--sky); }
+
+/* ===== META BAR ===== */
+.meta-bar{ background:var(--deep); padding:26px 0; }
+.meta-bar .wrap{ display:flex; flex-wrap:wrap; gap:34px; justify-content:space-between; align-items:center; }
+.meta-group{ display:flex; flex-wrap:wrap; gap:34px; }
+.meta-item{ color:#fff; }
+.meta-item span{ display:block; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:var(--sky); margin-bottom:4px; }
+.meta-item strong{ font-family:var(--font-display); font-size:1rem; font-weight:500; }
+.share-links{ display:flex; gap:10px; }
+.share-links a{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25); color:#fff; display:flex; align-items:center; justify-content:center; transition:.3s; }
+.share-links a:hover{ background:var(--crimson); border-color:var(--crimson); }
+
+/* ===== SECTION HEAD ===== */
+.eyebrow{ display:inline-flex; align-items:center; gap:12px; font-size:.8rem; letter-spacing:.26em; text-transform:uppercase; font-weight:700; color:var(--crimson); margin-bottom:16px; }
+.eyebrow::before{ content:''; width:30px; height:2px; background:var(--crimson); }
+
+/* ===== DETAIL SPLIT ===== */
+.detail-split{ padding:110px 0 90px; background:var(--paper); }
+.detail-split .wrap{ display:grid; grid-template-columns:1.5fr 0.9fr; gap:70px; align-items:flex-start; }
+.detail-copy p{ color:#6b4a55; margin-bottom:20px; font-size:1rem; }
+.detail-list{ margin:30px 0; display:grid; gap:14px; }
+.detail-list li{ display:flex; gap:12px; align-items:flex-start; color:#553038; font-size:.95rem; }
+.detail-list li i{ color:var(--crimson); margin-top:4px; }
+
+.spec-card{ background:var(--cream); border:1px solid rgba(90,14,36,.1); padding:36px 32px; position:sticky; top:120px; }
+.spec-card h4{ font-size:1.05rem; margin-bottom:22px; }
+.spec-row{ display:flex; justify-content:space-between; padding:14px 0; border-bottom:1px solid rgba(90,14,36,.1); font-size:.92rem; }
+.spec-row span:first-child{ color:#8a6570; }
+.spec-row span:last-child{ color:var(--wine); font-weight:600; }
+.spec-card .btn-corner{ margin-top:26px; width:100%; justify-content:center; }
+
+/* ===== GALLERY ===== */
+.detail-gallery{ padding:0 0 110px; background:var(--paper); }
+.detail-gallery-grid{ display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:260px; gap:20px; }
+.detail-gallery-grid a:nth-child(1){ grid-column:span 2; grid-row:span 2; }
+.detail-gallery-grid a{ position:relative; overflow:hidden; display:block; }
+.detail-gallery-grid img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.detail-gallery-grid a:hover img{ transform:scale(1.08); }
+.detail-gallery-grid a::after{
+  content:'\f00e'; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.3rem;
+  background:rgba(90,14,36,0); transition:.4s;
+}
+.detail-gallery-grid a:hover::after{ background:rgba(90,14,36,.55); }
+
+/* ===== BEFORE / AFTER (reused pattern) ===== */
+.reveal-section{ padding:0 0 120px; background:var(--paper); }
+.reveal-section .section-head{ max-width:640px; margin-bottom:40px; }
+.compare{ position:relative; height:460px; overflow:hidden; cursor:ew-resize; user-select:none; box-shadow:0 30px 60px rgba(90,14,36,.18); }
+.compare img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.compare .after-img{ clip-path:inset(0 0 0 50%); }
+.compare .handle{ position:absolute; top:0; bottom:0; left:50%; width:3px; background:#fff; transform:translateX(-50%); }
+.compare .handle .grip{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:50px; height:50px; border-radius:50%; background:#fff; color:var(--wine); display:flex; align-items:center; justify-content:center; font-size:.85rem; box-shadow:0 10px 25px rgba(0,0,0,.2); }
+.compare .tag{ position:absolute; top:18px; font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; background:rgba(90,14,36,.75); color:#fff; padding:6px 14px; }
+.compare .tag.before{ left:18px; }
+.compare .tag.after{ right:18px; }
+
+/* ===== NEXT/PREV NAV ===== */
+.project-nav{ background:var(--deep); padding:0; }
+.project-nav .wrap{ display:grid; grid-template-columns:1fr 1fr; }
+.nav-link{ display:flex; align-items:center; gap:18px; padding:46px 40px; color:#fff; transition:background .4s; position:relative; }
+.nav-link:first-child{ border-right:1px solid rgba(255,255,255,.12); }
+.nav-link:hover{ background:var(--wine); }
+.nav-link .arrow{ width:44px; height:44px; min-width:44px; border-radius:50%; border:1px solid rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; }
+.nav-link.next{ justify-content:flex-end; text-align:right; flex-direction:row-reverse; }
+.nav-link span.label{ display:block; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; color:var(--sky); margin-bottom:6px; }
+.nav-link h4{ color:#fff; font-size:1.1rem; }
+
+/* ===== FOOTER ===== */
+footer{ background:var(--deep); color:rgba(255,255,255,.75); padding:100px 0 0; margin-top:0; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:70px; border-bottom:1px solid rgba(255,255,255,.1); }
+.footer-logo{ font-family:var(--font-display); font-size:1.6rem; color:#fff; margin-bottom:18px; }
+.footer-logo em{ color:var(--sky); font-style:normal; }
+.footer-col h5{ color:#fff; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:22px; }
+.footer-col ul li{ margin-bottom:12px; }
+.footer-col ul a{ font-size:.92rem; transition:color .3s, padding-left .3s; }
+.footer-col ul a:hover{ color:var(--sky); padding-left:6px; }
+.footer-newsletter form{ display:flex; margin-top:18px; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:10px; }
+.footer-newsletter input{ flex:1; background:none; border:none; color:#fff; font-size:.92rem; }
+.footer-newsletter input::placeholder{ color:rgba(255,255,255,.45); }
+.footer-newsletter button{ background:none; border:none; color:var(--sky); font-size:1.1rem; cursor:pointer; }
+.footer-socials{ display:flex; gap:12px; margin-top:24px; }
+.footer-socials a{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; transition:.3s; }
+.footer-socials a:hover{ background:var(--crimson); border-color:var(--crimson); }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding:28px 0; font-size:.82rem; flex-wrap:wrap; gap:10px; }
+.footer-bottom a{ color:var(--sky); }
+
+.scroll-top{ position:fixed; right:28px; bottom:28px; width:48px; height:48px; border-radius:50%; background:var(--crimson); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(15px); transition:.4s; z-index:900; }
+.scroll-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+.scroll-top:hover{ background:var(--wine); }
+
+@media(max-width:1024px){
+  .detail-split .wrap{ grid-template-columns:1fr; }
+  .spec-card{ position:static; }
+  .detail-gallery-grid{ grid-template-columns:1fr 1fr; grid-auto-rows:200px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; row-gap:40px; }
+}
+@media(max-width:768px){
+  nav.main-nav,.header-right .btn-corner{ display:none; }
+  .burger{ display:flex; }
+  .meta-bar .wrap{ flex-direction:column; align-items:flex-start; }
+  .detail-gallery-grid{ grid-template-columns:1fr; }
+  .detail-gallery-grid a:nth-child(1){ grid-column:span 1; }
+  .project-nav .wrap{ grid-template-columns:1fr; }
+  .nav-link:first-child{ border-right:none; border-bottom:1px solid rgba(255,255,255,.12); }
+  .nav-link.next{ flex-direction:row; justify-content:flex-start; text-align:left; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .footer-bottom{ justify-content:center; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="index.html" class="logo">CLARET <em>&</em> SKY</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <span class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <a href="contact.html" class="btn-corner"><span>Book a Visit</span></a>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></div>
+  <a href="index.html">Home</a>
+  <a href="about.html">Studio</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="wrap page-banner-content" data-aos="fade-up">
+    <div class="page-banner-eyebrow">Interior Project</div>
+    <h1>The Willow Residence</h1>
+    <div class="breadcrumb" style="margin-top:14px;">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="projects.html">Projects</a>
+      <span>/</span>
+      <span>The Willow Residence</span>
+    </div>
+  </div>
+</section>
+
+<!-- META BAR -->
+<section class="meta-bar">
+  <div class="wrap">
+    <div class="meta-group">
+      <div class="meta-item"><span>Client</span><strong>Private Residence</strong></div>
+      <div class="meta-item"><span>Location</span><strong>Pune, Maharashtra</strong></div>
+      <div class="meta-item"><span>Category</span><strong>Interior Styling</strong></div>
+      <div class="meta-item"><span>Completed</span><strong>March 2025</strong></div>
+    </div>
+    <div class="share-links">
+      <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL SPLIT -->
+<section class="detail-split">
+  <div class="wrap">
+    <div class="detail-copy" data-aos="fade-right">
+      <div class="eyebrow">Project Overview</div>
+      <h2 style="margin-bottom:24px;">A Living Room Rebuilt Around Light</h2>
+      <p>The brief for The Willow Residence was simple to say and hard to execute: keep the room's original footprint, but make it feel twice the size and calmer to sit in. The existing space had good bones but poor light planning — heavy drapery, a single overhead fixture and a palette that absorbed rather than reflected daylight.</p>
+      <p>We stripped the room back to its shell, reworked the window treatments to let in the morning light the family had been blocking out for years, and layered in a considered mix of warm wood, brushed brass and our signature claret-and-sky palette. Furniture was chosen for scale first, comfort second, and style third — in that order, nothing in the room fights for attention.</p>
+      <ul class="detail-list">
+        <li><i class="fa-solid fa-circle-check"></i> Full lighting redesign with three layered circuits</li>
+        <li><i class="fa-solid fa-circle-check"></i> Custom joinery for hidden storage along the window wall</li>
+        <li><i class="fa-solid fa-circle-check"></i> Reupholstered heirloom armchair as the room's anchor piece</li>
+        <li><i class="fa-solid fa-circle-check"></i> Hand-finished plaster wall in deep wine as a feature backdrop</li>
+      </ul>
+      <p>The result is a room the family actually spends time in — not just one that photographs well.</p>
+    </div>
+
+    <div class="spec-card" data-aos="fade-left">
+      <h4>Project Specification</h4>
+      <div class="spec-row"><span>Client</span><span>Private Residence</span></div>
+      <div class="spec-row"><span>Location</span><span>Pune</span></div>
+      <div class="spec-row"><span>Area</span><span>620 sq. ft.</span></div>
+      <div class="spec-row"><span>Duration</span><span>6 Weeks</span></div>
+      <div class="spec-row"><span>Budget Range</span><span>₹8L – ₹12L</span></div>
+      <div class="spec-row"><span>Category</span><span>Interior Styling</span></div>
+      <a href="contact.html" class="btn-corner"><span>Enquire About This</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="detail-gallery">
+  <div class="wrap">
+    <div class="detail-gallery-grid">
+      <a href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" target="_blank" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Living room wide shot">
+      </a>
+      <a href="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80" target="_blank" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80" alt="Armchair detail">
+      </a>
+      <a href="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1200&q=80" target="_blank" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=700&q=80" alt="Window seating area">
+      </a>
+      <a href="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" target="_blank" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=80" alt="Sofa styling detail">
+      </a>
+      <a href="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80" target="_blank" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80" alt="Feature wall in wine plaster">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="reveal-section">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <div class="eyebrow">Real Transformation</div>
+      <h2>Drag To See Before &amp; After</h2>
+    </div>
+    <div class="compare" id="compareSlider" data-aos="zoom-in">
+      <img class="before-img" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=60&sat=-100" alt="Living room before renovation">
+      <img class="after-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Living room after renovation">
+      <span class="tag before">Before</span>
+      <span class="tag after">After</span>
+      <div class="handle" id="compareHandle"><div class="grip"><i class="fa-solid fa-left-right"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT/PREV -->
+<div class="project-nav">
+  <div class="wrap">
+    <a href="project-details.html" class="nav-link prev">
+      <span class="arrow"><i class="fa-solid fa-arrow-left"></i></span>
+      <div><span class="label">Previous Project</span><h4>Wine Court Facade</h4></div>
+    </a>
+    <a href="project-details.html" class="nav-link next">
+      <span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+      <div><span class="label">Next Project</span><h4>Northbank Kitchen</h4></div>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-newsletter">
+        <div class="footer-logo">CLARET <em>&</em> SKY</div>
+        <p>A boutique interior and architecture studio designing calm, characterful spaces.</p>
+        <form onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Interior Styling</a></li>
+          <li><a href="services.html">Architecture</a></li>
+          <li><a href="services.html">Kitchen Design</a></li>
+          <li><a href="services.html">Renovation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>221 Riverside Lane, Pune, Maharashtra</li>
+          <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+          <li><a href="mailto:hello@claretandsky.studio">hello@claretandsky.studio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Claret & Sky Interiors. All rights reserved.</span>
+      <span>Designed with care for people who love their homes.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-top" id="scrollTop"><i class="fa-solid fa-arrow-up"></i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ duration: 800, once: true, offset: 80 });
+
+const header = document.getElementById('siteHeader');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+});
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const burger = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileClose');
+burger.addEventListener('click', () => mobileNav.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+/* Before/after slider */
+const compare = document.getElementById('compareSlider');
+const handle = document.getElementById('compareHandle');
+const afterImg = compare.querySelector('.after-img');
+let dragging = false;
+function moveHandle(clientX){
+  const rect = compare.getBoundingClientRect();
+  let pos = ((clientX - rect.left) / rect.width) * 100;
+  pos = Math.max(0, Math.min(100, pos));
+  handle.style.left = pos + '%';
+  afterImg.style.clipPath = `inset(0 0 0 ${pos}%)`;
+}
+handle.addEventListener('mousedown', () => dragging = true);
+window.addEventListener('mouseup', () => dragging = false);
+window.addEventListener('mousemove', (e) => { if(dragging) moveHandle(e.clientX); });
+compare.addEventListener('click', (e) => moveHandle(e.clientX));
+handle.addEventListener('touchstart', () => dragging = true);
+window.addEventListener('touchend', () => dragging = false);
+window.addEventListener('touchmove', (e) => { if(dragging) moveHandle(e.touches[0].clientX); });
+</script>
+</body>
+</html>

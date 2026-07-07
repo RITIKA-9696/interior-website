@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Claret & Sky Interior Studio</title>
+<meta name="description" content="Browse interior, kitchen, architecture and renovation projects by Claret & Sky.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+
+<style>
+/* ===== TOKENS ===== */
+:root{
+  --sky:#67B2D8; --sky-soft:#DCEEF7;
+  --crimson:#BF124D; --wine:#76153C; --deep:#5A0E24;
+  --cream:#FBF5EF; --ink:#2A0F19; --paper:#FFFDFB;
+  --font-display:'Fraunces', serif; --font-body:'Manrope', sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1); --container:1240px;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ font-family:var(--font-body); color:var(--ink); background:var(--paper); overflow-x:hidden; line-height:1.65; }
+img{ max-width:100%; display:block; }
+a{ text-decoration:none; color:inherit; }
+ul{ list-style:none; }
+.wrap{ max-width:var(--container); margin:0 auto; padding:0 32px; }
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; line-height:1.15; color:var(--deep); }
+section{ position:relative; }
+::selection{ background:var(--crimson); color:#fff; }
+::-webkit-scrollbar{ width:10px; }
+::-webkit-scrollbar-track{ background:var(--cream); }
+::-webkit-scrollbar-thumb{ background:var(--wine); border-radius:10px; }
+
+/* ===== BUTTON ===== */
+.btn-corner{
+  position:relative; display:inline-flex; align-items:center; gap:10px;
+  padding:17px 38px; background:#fff; color:var(--wine); font-weight:700;
+  font-size:.82rem; letter-spacing:.14em; text-transform:uppercase;
+  border:1px solid rgba(90,14,36,.18); cursor:pointer; overflow:hidden; isolation:isolate; z-index:1;
+}
+.btn-corner span,.btn-corner i{ position:relative; z-index:2; transition:color .45s var(--ease); }
+.btn-corner::before,.btn-corner::after{
+  content:''; position:absolute; width:13px; height:13px; background:var(--crimson);
+  z-index:1; transition:transform .55s var(--ease);
+}
+.btn-corner::before{ top:-1px; left:-1px; transform-origin:top left; }
+.btn-corner::after{ bottom:-1px; right:-1px; transform-origin:bottom right; }
+.btn-corner:hover::before,.btn-corner:hover::after{ transform:scale(60); }
+.btn-corner:hover span,.btn-corner:hover i{ color:#fff; }
+.btn-corner.on-dark{ background:transparent; border-color:rgba(255,255,255,.5); color:#fff; }
+.btn-corner.on-dark::before,.btn-corner.on-dark::after{ background:#fff; }
+.btn-corner.on-dark:hover span,.btn-corner.on-dark:hover i{ color:var(--deep); }
+
+/* ===== HEADER ===== */
+header{ position:fixed; inset:0 0 auto 0; z-index:1000; padding:26px 0; transition:all .4s var(--ease); background:transparent; }
+header .wrap{ display:flex; align-items:center; justify-content:space-between; }
+.logo{ font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:#fff; transition:color .4s; }
+.logo em{ font-style:normal; color:var(--sky); }
+nav.main-nav ul{ display:flex; gap:38px; }
+nav.main-nav a{ color:rgba(255,255,255,.9); font-size:.92rem; font-weight:600; position:relative; padding-bottom:4px; transition:color .3s; }
+nav.main-nav a.active,nav.main-nav a:hover{ color:var(--sky); }
+nav.main-nav a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--sky); transition:width .35s var(--ease); }
+nav.main-nav a:hover::after,nav.main-nav a.active::after{ width:100%; }
+.header-right{ display:flex; align-items:center; gap:22px; }
+.icon-btn{ color:#fff; font-size:1.05rem; cursor:pointer; transition:.3s; }
+.icon-btn:hover{ color:var(--sky); transform:translateY(-2px); }
+.burger{ display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.burger span{ width:26px; height:2px; background:#fff; transition:.3s; }
+.header-right .btn-corner{ border-color:rgba(255,255,255,.5); color:#fff; background:transparent; }
+.header-right .btn-corner::before,.header-right .btn-corner::after{ background:#fff; }
+.header-right .btn-corner:hover span,.header-right .btn-corner:hover i{ color:var(--deep); }
+header.scrolled{ background:var(--paper); box-shadow:0 6px 30px rgba(90,14,36,.08); }
+header.scrolled .logo{ color:var(--deep); }
+header.scrolled nav.main-nav a{ color:var(--ink); }
+header.scrolled nav.main-nav a.active,header.scrolled nav.main-nav a:hover{ color:var(--wine); }
+header.scrolled .icon-btn{ color:var(--wine); }
+header.scrolled .burger span{ background:var(--deep); }
+header.scrolled .header-right .btn-corner{ border-color:rgba(90,14,36,.25); color:var(--deep); }
+header.scrolled .header-right .btn-corner::before,header.scrolled .header-right .btn-corner::after{ background:var(--wine); }
+header.scrolled .header-right .btn-corner:hover span,header.scrolled .header-right .btn-corner:hover i{ color:#fff; }
+.mobile-nav{ position:fixed; inset:0; background:var(--deep); z-index:1500; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; transform:translateY(-100%); transition:transform .5s var(--ease); }
+.mobile-nav.open{ transform:translateY(0); }
+.mobile-nav a{ color:#fff; font-family:var(--font-display); font-size:1.6rem; }
+.mobile-close{ position:absolute; top:30px; right:32px; color:#fff; font-size:1.6rem; cursor:pointer; }
+
+/* ===== PAGE BANNER ===== */
+.page-banner{
+  position:relative; height:56vh; min-height:420px; display:flex; align-items:center;
+  background:linear-gradient(120deg, rgba(90,14,36,.88), rgba(118,21,60,.75)),
+             url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1800&q=80') center/cover;
+  overflow:hidden;
+}
+.page-banner::after{
+  content:''; position:absolute; top:-20%; right:-8%; width:46%; height:140%;
+  background:linear-gradient(160deg, var(--crimson), transparent 70%); opacity:.35;
+  clip-path:polygon(30% 0,100% 0,100% 100%,0 100%);
+}
+.page-banner-content{ position:relative; z-index:2; color:#fff; }
+.breadcrumb{ display:flex; gap:10px; align-items:center; font-size:.9rem; color:rgba(255,255,255,.75); margin-top:16px; }
+.breadcrumb a{ color:var(--sky); font-weight:600; }
+.page-banner h1{ color:#fff; font-size:clamp(2.4rem,5vw,3.6rem); }
+.page-banner-eyebrow{ display:inline-flex; align-items:center; gap:12px; font-size:.8rem; letter-spacing:.28em; text-transform:uppercase; color:var(--sky); font-weight:700; margin-bottom:18px; }
+.page-banner-eyebrow::before{ content:''; width:34px; height:2px; background:var(--sky); }
+
+/* ===== SECTION HEAD ===== */
+.eyebrow{ display:inline-flex; align-items:center; gap:12px; font-size:.8rem; letter-spacing:.26em; text-transform:uppercase; font-weight:700; color:var(--crimson); margin-bottom:16px; }
+.eyebrow::before{ content:''; width:30px; height:2px; background:var(--crimson); }
+.section-head{ max-width:640px; margin-bottom:40px; }
+.section-head h2{ font-size:clamp(1.9rem,3.4vw,2.7rem); }
+.section-head p{ color:#6b4a55; margin-top:16px; font-size:1.02rem; }
+
+/* ===== FILTER TABS ===== */
+.projects-section{ padding:130px 0 60px; background:var(--cream); }
+.filter-tabs{ display:flex; flex-wrap:wrap; gap:12px; margin-bottom:50px; }
+.filter-tab{
+  padding:11px 26px; border:1px solid rgba(90,14,36,.2); background:transparent; color:var(--wine);
+  font-family:var(--font-body); font-size:.82rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  cursor:pointer; transition:all .35s var(--ease);
+}
+.filter-tab:hover{ border-color:var(--crimson); color:var(--crimson); }
+.filter-tab.active{ background:var(--wine); border-color:var(--wine); color:#fff; }
+
+/* ===== PROJECT GRID + HOVER SYSTEM ===== */
+.projects-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; padding-bottom:110px; }
+.project-card{ position:relative; height:380px; overflow:hidden; isolation:isolate; display:block; }
+
+/* 4. Image Zoom on Hover */
+.project-card img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transform:scale(1); transition:transform .7s var(--ease);
+}
+.project-card:hover img{ transform:scale(1.08); }
+
+/* 1 & 5. Overlay Fade In + Opacity Transition */
+.project-card::before{
+  content:''; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(90,14,36,.15) 0%, rgba(90,14,36,.85) 100%);
+  opacity:0; transition:opacity .5s var(--ease);
+}
+.project-card:hover::before{ opacity:.7; }
+
+/* 3. Floating CTA Reveal (top-right arrow) */
+.project-cta{
+  position:absolute; top:22px; right:22px; z-index:3; width:46px; height:46px; border-radius:50%;
+  background:#fff; color:var(--wine); display:flex; align-items:center; justify-content:center;
+  font-size:.95rem; opacity:0; transform:translateY(-14px); transition:opacity .4s var(--ease), transform .4s var(--ease);
+}
+.project-card:hover .project-cta{ opacity:1; transform:translateY(0); }
+
+/* 2. Content Reveal — slide up + fade in */
+.project-content{ position:absolute; left:0; right:0; bottom:0; z-index:2; padding:28px 30px; }
+.project-tag{
+  display:inline-block; color:var(--sky); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  font-weight:700; margin-bottom:10px; opacity:0; transform:translateY(16px);
+  transition:opacity .45s var(--ease) .05s, transform .45s var(--ease) .05s;
+}
+.project-card:hover .project-tag{ opacity:1; transform:translateY(0); }
+.project-content h3{
+  color:#fff; font-size:1.35rem; opacity:0; transform:translateY(20px);
+  transition:opacity .5s var(--ease) .12s, transform .5s var(--ease) .12s;
+}
+.project-card:hover .project-content h3{ opacity:1; transform:translateY(0); }
+.project-meta{
+  display:flex; gap:14px; margin-top:10px; opacity:0; transform:translateY(20px);
+  transition:opacity .5s var(--ease) .18s, transform .5s var(--ease) .18s;
+}
+.project-card:hover .project-meta{ opacity:1; transform:translateY(0); }
+.project-meta span{ color:rgba(255,255,255,.75); font-size:.82rem; display:flex; align-items:center; gap:6px; }
+.project-meta span i{ color:var(--sky); }
+.project-card.tall{ height:520px; grid-row:span 2; }
+
+/* CTA banner */
+.cta-banner{ margin:0 32px; padding:80px 60px; background:linear-gradient(120deg, var(--crimson), var(--wine)); display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap; position:relative; overflow:hidden; }
+.cta-banner::before{ content:''; position:absolute; left:-5%; top:-60%; width:40%; height:220%; background:rgba(255,255,255,.08); transform:rotate(20deg); }
+.cta-banner-text{ position:relative; z-index:1; }
+.cta-banner-text span{ display:block; color:rgba(255,255,255,.75); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px; }
+.cta-banner h2{ color:#fff; font-size:clamp(1.6rem,3vw,2.3rem); max-width:520px; }
+.cta-banner .btn-corner{ position:relative; z-index:1; }
+
+/* ===== FOOTER ===== */
+footer{ background:var(--deep); color:rgba(255,255,255,.75); padding:100px 0 0; margin-top:110px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1.2fr; gap:50px; padding-bottom:70px; border-bottom:1px solid rgba(255,255,255,.1); }
+.footer-logo{ font-family:var(--font-display); font-size:1.6rem; color:#fff; margin-bottom:18px; }
+.footer-logo em{ color:var(--sky); font-style:normal; }
+.footer-col h5{ color:#fff; font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; margin-bottom:22px; }
+.footer-col ul li{ margin-bottom:12px; }
+.footer-col ul a{ font-size:.92rem; transition:color .3s, padding-left .3s; }
+.footer-col ul a:hover{ color:var(--sky); padding-left:6px; }
+.footer-newsletter form{ display:flex; margin-top:18px; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:10px; }
+.footer-newsletter input{ flex:1; background:none; border:none; color:#fff; font-size:.92rem; }
+.footer-newsletter input::placeholder{ color:rgba(255,255,255,.45); }
+.footer-newsletter button{ background:none; border:none; color:var(--sky); font-size:1.1rem; cursor:pointer; }
+.footer-socials{ display:flex; gap:12px; margin-top:24px; }
+.footer-socials a{ width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; transition:.3s; }
+.footer-socials a:hover{ background:var(--crimson); border-color:var(--crimson); }
+.footer-bottom{ display:flex; justify-content:space-between; align-items:center; padding:28px 0; font-size:.82rem; flex-wrap:wrap; gap:10px; }
+.footer-bottom a{ color:var(--sky); }
+
+.scroll-top{ position:fixed; right:28px; bottom:28px; width:48px; height:48px; border-radius:50%; background:var(--crimson); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(15px); transition:.4s; z-index:900; }
+.scroll-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+.scroll-top:hover{ background:var(--wine); }
+
+@media(max-width:1024px){
+  .projects-grid{ grid-template-columns:1fr 1fr; }
+  .project-card.tall{ grid-row:span 1; height:380px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; row-gap:40px; }
+}
+@media(max-width:768px){
+  nav.main-nav,.header-right .btn-corner{ display:none; }
+  .burger{ display:flex; }
+  .projects-grid{ grid-template-columns:1fr; }
+  .cta-banner{ flex-direction:column; text-align:center; margin:0 16px; padding:60px 30px; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .footer-bottom{ justify-content:center; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="wrap">
+    <a href="index.html" class="logo">CLARET <em>&</em> SKY</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Studio</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <span class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></span>
+      <a href="contact.html" class="btn-corner"><span>Book a Visit</span></a>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></div>
+  <a href="index.html">Home</a>
+  <a href="about.html">Studio</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+  <div class="wrap page-banner-content" data-aos="fade-up">
+    <div class="page-banner-eyebrow">Our Portfolio</div>
+    <h1>Projects</h1>
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Projects</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS GRID -->
+<section class="projects-section">
+  <div class="wrap">
+    <div class="section-head" data-aos="fade-up">
+      <div class="eyebrow">Recent Work</div>
+      <h2>Every Project, Led By Light &amp; Material</h2>
+    </div>
+
+    <div class="filter-tabs" data-aos="fade-up">
+      <button class="filter-tab active" data-filter="all">All</button>
+      <button class="filter-tab" data-filter="interior">Interior</button>
+      <button class="filter-tab" data-filter="kitchen">Kitchen</button>
+      <button class="filter-tab" data-filter="architecture">Architecture</button>
+      <button class="filter-tab" data-filter="renovation">Renovation</button>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <a href="project-details.html" class="project-card tall" data-cat="interior" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="The Willow Residence living room">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Interior</span>
+          <h3>The Willow Residence</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Pune</span>
+            <span><i class="fa-solid fa-calendar"></i> 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="kitchen" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=80" alt="Northbank Kitchen">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Kitchen</span>
+          <h3>Northbank Kitchen</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Mumbai</span>
+            <span><i class="fa-solid fa-calendar"></i> 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="architecture" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="Claret Dining Loft">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Architecture</span>
+          <h3>Claret Dining Loft</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Bengaluru</span>
+            <span><i class="fa-solid fa-calendar"></i> 2024</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="interior" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=80" alt="Sky Lounge Studio">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Interior</span>
+          <h3>Sky Lounge Studio</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Pune</span>
+            <span><i class="fa-solid fa-calendar"></i> 2024</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="renovation" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=700&q=80" alt="Riverside Cook Space">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Renovation</span>
+          <h3>Riverside Cook Space</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Nashik</span>
+            <span><i class="fa-solid fa-calendar"></i> 2024</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="kitchen" data-aos="fade-up" data-aos-delay="160">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=80" alt="Amber Kitchen Loft">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Kitchen</span>
+          <h3>Amber Kitchen Loft</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Pune</span>
+            <span><i class="fa-solid fa-calendar"></i> 2023</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="architecture" data-aos="fade-up">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="Wine Court Facade">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Architecture</span>
+          <h3>Wine Court Facade</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Mumbai</span>
+            <span><i class="fa-solid fa-calendar"></i> 2023</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="project-details.html" class="project-card" data-cat="renovation" data-aos="fade-up" data-aos-delay="80">
+        <img src="https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=700&q=80" alt="Claret Dining Refresh">
+        <span class="project-cta"><i class="fa-solid fa-arrow-up-right"></i></span>
+        <div class="project-content">
+          <span class="project-tag">Renovation</span>
+          <h3>Claret Dining Refresh</h3>
+          <div class="project-meta">
+            <span><i class="fa-solid fa-location-dot"></i> Bengaluru</span>
+            <span><i class="fa-solid fa-calendar"></i> 2023</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner" data-aos="zoom-in">
+  <div class="cta-banner-text">
+    <span>Have A Project In Mind?</span>
+    <h2>Let's Build Something Beautiful Together</h2>
+  </div>
+  <a href="contact.html" class="btn-corner on-dark"><span>Start A Project</span></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col footer-newsletter">
+        <div class="footer-logo">CLARET <em>&</em> SKY</div>
+        <p>A boutique interior and architecture studio designing calm, characterful spaces.</p>
+        <form onsubmit="event.preventDefault();">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+        <div class="footer-socials">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Interior Styling</a></li>
+          <li><a href="services.html">Architecture</a></li>
+          <li><a href="services.html">Kitchen Design</a></li>
+          <li><a href="services.html">Renovation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li>221 Riverside Lane, Pune, Maharashtra</li>
+          <li><a href="tel:+911234567890">+91 12345 67890</a></li>
+          <li><a href="mailto:hello@claretandsky.studio">hello@claretandsky.studio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Claret & Sky Interiors. All rights reserved.</span>
+      <span>Designed with care for people who love their homes.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="scroll-top" id="scrollTop"><i class="fa-solid fa-arrow-up"></i></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ duration: 800, once: true, offset: 80 });
+
+const header = document.getElementById('siteHeader');
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  scrollTopBtn.classList.toggle('show', window.scrollY > 500);
+});
+scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+const burger = document.getElementById('burgerBtn');
+const mobileNav = document.getElementById('mobileNav');
+const mobileClose = document.getElementById('mobileClose');
+burger.addEventListener('click', () => mobileNav.classList.add('open'));
+mobileClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+/* Filter tabs */
+const tabs = document.querySelectorAll('.filter-tab');
+const cards = document.querySelectorAll('.project-card');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    cards.forEach(card => {
+      const match = filter === 'all' || card.dataset.cat === filter;
+      card.style.display = match ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
